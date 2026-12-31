@@ -1,0 +1,118 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+* { box-sizing: border-box; }
+html,body,#root { height: 100%; }
+body { margin:0; background:#050914; color:#e2e8f0; font-family:Inter,ui-sans-system,system-ui,'Segoe UI',Roboto,sans-serif;
+  background-image: radial-gradient(900px 500px at 85% -10%, rgba(139,92,246,.18), transparent 60%),
+                    radial-gradient(900px 600px at -10% 110%, rgba(34,211,238,.14), transparent 60%); background-attachment: fixed; }
+::selection { background: rgba(34,211,238,.35); }
+::-webkit-scrollbar { width:10px; height:10px; } ::-webkit-scrollbar-thumb { background:#1e293b; border-radius:8px; } ::-webkit-scrollbar-track { background:transparent; }
+@layer components {
+  .glass { @apply rounded-2xl border border-cyan-400/10 bg-slate-900/60 backdrop-blur-md shadow-panel; }
+  .btn { @apply inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:from-cyan-400 hover:to-blue-500 shadow-glow; }
+  .btn-ghost { @apply btn border border-slate-700/70 bg-slate-800/50 text-slate-200 hover:border-cyan-400/40 hover:text-cyan-200; }
+  .btn-danger { @apply btn border border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20; }
+  .input { @apply w-full rounded-xl border border-slate-700/70 bg-slate-950/60 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 transition; }
+  .label { @apply block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold; }
+}
+@keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.35} }
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+@keyframes fadeUp { from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+.fade-up { animation: fadeUp .35s ease both; }
+
+/* ULTRON HUD core (v0.4 Presence) */
+@keyframes hud-spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes hud-spin-rev { from{transform:rotate(360deg)} to{transform:rotate(0deg)} }
+.hud-spin { transform-origin:180px 180px; animation:hud-spin 46s linear infinite; }
+.hud-spin-rev { transform-origin:180px 180px; animation:hud-spin-rev 32s linear infinite; }
+@keyframes hud-pulse-ring { 0%,100%{opacity:.45} 50%{opacity:1} }
+.hud-pulse-ring { animation:hud-pulse-ring 2.6s ease-in-out infinite; }
+@keyframes hud-bar { 0%,100%{transform:scaleY(.45)} 50%{transform:scaleY(1.15)} }
+.hud-bar { animation:hud-bar .9s ease-in-out infinite; }
+@keyframes hud-bob { 0%,100%{transform:translate(-50%,-52%)} 50%{transform:translate(-50%,-48%)} }
+.hud-bob { animation:hud-bob 4.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hud-spin,.hud-spin-rev,.hud-bar,.hud-bob,.hud-pulse-ring { animation:none; }
+}
+
+/* ---- v0.5.1 Jarvis HUD ---- */
+body {
+  background-image:
+    radial-gradient(1100px 620px at 50% -12%, rgba(34,211,238,.16), transparent 62%),
+    radial-gradient(900px 560px at 88% 108%, rgba(139,92,246,.20), transparent 60%),
+    radial-gradient(700px 500px at -8% 40%, rgba(59,130,246,.10), transparent 60%);
+}
+.glass {
+  background: linear-gradient(160deg, rgba(17,28,54,.78), rgba(7,13,29,.72));
+  border-color: rgba(56,189,248,.16);
+  box-shadow: 0 14px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(148,197,255,.08), 0 0 22px rgba(34,211,238,.05);
+}
+.hud-stage { position: relative; isolation: isolate; }
+.hud-stage::before {
+  content: ""; position: absolute; inset: -12px -6px; z-index: -1; border-radius: 28px;
+  background:
+    radial-gradient(560px 380px at 50% 34%, rgba(34,211,238,.14), transparent 65%),
+    radial-gradient(420px 320px at 50% 40%, rgba(139,92,246,.14), transparent 65%);
+  pointer-events: none;
+}
+.hud-stars {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: 24px; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(186,230,253,.75), transparent 60%),
+    radial-gradient(1px 1px at 28% 68%, rgba(196,181,253,.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 14%, rgba(186,230,253,.6), transparent 60%),
+    radial-gradient(1px 1px at 63% 80%, rgba(186,230,253,.65), transparent 60%),
+    radial-gradient(1.5px 1.5px at 78% 30%, rgba(196,181,253,.75), transparent 60%),
+    radial-gradient(1px 1px at 90% 58%, rgba(186,230,253,.6), transparent 60%),
+    radial-gradient(1px 1px at 6% 84%, rgba(196,181,253,.55), transparent 60%),
+    radial-gradient(1px 1px at 96% 10%, rgba(186,230,253,.7), transparent 60%);
+}
+.hud-panel { position: relative; overflow: hidden; }
+.hud-panel::after {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56,189,248,.55), rgba(167,139,250,.55), transparent);
+  pointer-events: none;
+}
+@keyframes hud-spin-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+.hud-orbit { transform-origin: 260px 260px; animation: hud-spin-slow 70s linear infinite; }
+.hud-orbit-rev { transform-origin: 260px 260px; animation: hud-spin-rev 48s linear infinite; }
+.hud-orbit-fast { transform-origin: 260px 260px; animation: hud-spin-slow 16s linear infinite; }
+.hud-orbit-fast-rev { transform-origin: 260px 260px; animation: hud-spin-rev 11s linear infinite; }
+@keyframes hud-core-breathe { 0%,100%{opacity:.55} 50%{opacity:1} }
+.hud-core-breathe { animation: hud-core-breathe 3.4s ease-in-out infinite; }
+@keyframes hud-wave { 0%,100%{transform:scaleY(.35)} 50%{transform:scaleY(1)} }
+.hud-wave-bar { animation: hud-wave 1.05s ease-in-out infinite; }
+.hud-commandbar {
+  background: linear-gradient(90deg, rgba(8,20,44,.92), rgba(16,16,48,.92), rgba(8,20,44,.92));
+  box-shadow: 0 0 0 1px rgba(56,189,248,.35), 0 0 34px rgba(34,211,238,.22), 0 0 70px rgba(139,92,246,.14), inset 0 1px 0 rgba(186,230,253,.14);
+}
+:focus-visible { outline: 2px solid rgba(34,211,238,.8); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .hud-orbit,.hud-orbit-rev,.hud-orbit-fast,.hud-orbit-fast-rev,.hud-core-breathe,.hud-wave-bar,.pulse-dot,.fade-up { animation: none !important; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ---- v0.5.1 HUD composition pass (concept match) ---- */
+body { background-color: #040816; letter-spacing: 0.01em; }
+.hud-core { width: min(545px, 100%, 47vh); }
+@media (max-width: 1279px) { .hud-core { width: min(520px, 100%); } }
+.glass {
+  background: linear-gradient(165deg, rgba(15,27,56,.82), rgba(6,11,26,.78));
+  border-color: rgba(56,189,248,.22);
+  box-shadow: 0 16px 46px rgba(0,0,0,.5), inset 0 1px 0 rgba(148,197,255,.10),
+              inset 0 0 32px rgba(34,211,238,.04), 0 0 26px rgba(34,211,238,.06);
+}
+.hud-panel::before {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139,92,246,.35), transparent);
+  pointer-events: none;
+}
+.hud-commandbar {
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(56,189,248,.45), 0 0 42px rgba(34,211,238,.28),
+              0 0 90px rgba(139,92,246,.18), inset 0 1px 0 rgba(186,230,253,.18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-bob { animation: none !important; }
+}

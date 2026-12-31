@@ -1,0 +1,5 @@
+# ULTRON desktop app window only. Installed by start-ultron-app.bat into
+# the backend venv, SEPARATE from backend/requirements.txt, so a failure
+# here can never break the backend. If this install fails, the app shell
+# automatically falls back to an Edge/Chrome --app window.
+pywebview==6.2.1
